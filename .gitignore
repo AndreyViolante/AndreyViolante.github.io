@@ -1,0 +1,11 @@
+
+# backup formatação
+node_modules/
+venv/
+.venv/
+__pycache__/
+build/
+dist/
+.env
+.env.*
+!.env.example
