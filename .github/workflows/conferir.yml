@@ -11,8 +11,8 @@ jobs:
   paginas:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - name: Páginas geradas, âncoras e arquivos internos
@@ -20,13 +20,13 @@ jobs:
       - name: Links externos
         uses: lycheeverse/lychee-action@v2
         with:
-          # O LinkedIn recusa acesso automático.
-          args: --no-progress --root-dir ${{ github.workspace }} --exclude linkedin.com --exclude-mail index.html en/index.html 404.html
+          # O LinkedIn recusa acesso automático. Os arquivos do próprio site já são conferidos pelo build.py.
+          args: --no-progress --root-dir ${{ github.workspace }} --exclude linkedin.com --exclude "^https://andreyviolante\.github\.io/(en/|assets/.*)?$" index.html en/index.html 404.html
   lighthouse:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npx --yes @lhci/cli@0.15 autorun
