@@ -1,0 +1,29 @@
+{{<svg class="dg" viewBox="0 0 400 236" role="img" aria-label="Notificação de compra do banco é capturada pelo app, guardada no celular e vira um painel com saldo e meta de economia">||<svg class="dg" viewBox="0 0 400 236" role="img" aria-label="A bank purchase notification is captured by the app, stored on the phone and becomes a dashboard with balance and savings goal">}}
+            <rect class="bx" x="10" y="10" width="380" height="50" rx="10"/>
+            <rect class="acs" x="22" y="22" width="26" height="26" rx="6"/>
+            <text class="on t" x="35" y="40" text-anchor="middle">$</text>
+            {{<text class="t" x="58" y="31">Banco · Compra aprovada</text>||<text class="t" x="58" y="31">Bank · Purchase approved</text>}}
+            {{<text class="m" x="58" y="47">R$ 42,90 em MERCADO CENTRAL</text>||<text class="m" x="58" y="47">R$ 42.90 at MERCADO CENTRAL</text>}}
+            {{<text class="m" x="378" y="31" text-anchor="end">agora</text>||<text class="m" x="378" y="31" text-anchor="end">now</text>}}
+            <path class="ln" d="M100,62 V81"/>
+            <rect class="ac" x="10" y="84" width="180" height="46" rx="8"/>
+            {{<text class="t" x="100" y="104" text-anchor="middle">Captura automática</text>||<text class="t" x="100" y="104" text-anchor="middle">Automatic capture</text>}}
+            <text class="m mono" x="100" y="120" text-anchor="middle">NotificationListener</text>
+            <path class="ln" d="M190,107 H207"/>
+            <rect class="bx" x="210" y="84" width="180" height="46" rx="8"/>
+            {{<text class="t" x="300" y="104" text-anchor="middle">Guarda no celular</text>||<text class="t" x="300" y="104" text-anchor="middle">Stored on the phone</text>}}
+            {{<text class="m" x="300" y="120" text-anchor="middle">MMKV · sem nuvem</text>||<text class="m" x="300" y="120" text-anchor="middle">MMKV · no cloud</text>}}
+            <path class="ln" d="M300,130 V147"/>
+            <rect class="bx" x="10" y="150" width="380" height="78" rx="10"/>
+            <text class="m" x="24" y="172">{{Renda||Income}}</text>
+            <text class="t" x="24" y="189">{{R$ 3.000||R$ 3,000}}</text>
+            <text class="m" x="118" y="172">{{Fixas||Fixed}}</text>
+            <text class="t" x="118" y="189">{{R$ 900||R$ 900}}</text>
+            <text class="m" x="204" y="172">{{Cartão||Card}}</text>
+            <text class="t" x="204" y="189">{{R$ 1.240||R$ 1,240}}</text>
+            <text class="m" x="304" y="172">{{Saldo livre||Available}}</text>
+            <text class="t hl" x="304" y="189">{{R$ 860||R$ 860}}</text>
+            <rect class="fl" x="24" y="200" width="352" height="8" rx="4"/>
+            <rect class="acs" x="24" y="200" width="229" height="8" rx="4"/>
+            {{<text class="m" x="376" y="222" text-anchor="end">meta de economia · 65%</text>||<text class="m" x="376" y="222" text-anchor="end">savings goal · 65%</text>}}
+          </svg>

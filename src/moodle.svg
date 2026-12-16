@@ -1,0 +1,31 @@
+{{<svg class="dg" viewBox="0 0 400 236" role="img" aria-label="O app lê as atividades do Moodle, ordena por prazo com etiquetas coloridas, avisa no Windows e abre um tutor com IA">||<svg class="dg" viewBox="0 0 400 236" role="img" aria-label="The app reads Moodle assignments, sorts them by deadline with colored tags, notifies on Windows and opens an AI tutor">}}
+            <rect class="bx" x="10" y="10" width="110" height="40" rx="8"/>
+            {{<text class="t" x="65" y="28" text-anchor="middle">AVA (Moodle)</text>||<text class="t" x="65" y="28" text-anchor="middle">Moodle (LMS)</text>}}
+            <text class="m" x="65" y="42" text-anchor="middle">API REST</text>
+            <path class="ln" d="M120,30 H145"/>
+            <rect class="bx" x="148" y="10" width="242" height="150" rx="8"/>
+            {{<text class="t" x="160" y="30">Prioridades</text>||<text class="t" x="160" y="30">Priorities</text>}}
+            {{<text class="m" x="380" y="30" text-anchor="end">atualiza a cada 30 min</text>||<text class="m" x="380" y="30" text-anchor="end">refreshes every 30 min</text>}}
+            <rect style="fill:#e5534b" x="160" y="46" width="56" height="16" rx="8"/>
+            {{<text x="188" y="57.5" text-anchor="middle" style="font-size:9.5px;fill:#fff;font-weight:600">hoje</text>||<text x="188" y="57.5" text-anchor="middle" style="font-size:9.5px;fill:#fff;font-weight:600">today</text>}}
+            {{<text x="226" y="53" style="font-weight:600">Lista 3 · Cálculo II</text>||<text x="226" y="53" style="font-weight:600">List 3 · Calculus II</text>}}
+            {{<text class="m" x="226" y="66">entrega às 23:59</text>||<text class="m" x="226" y="66">due at 11:59 PM</text>}}
+            <rect style="fill:#d18616" x="160" y="84" width="56" height="16" rx="8"/>
+            {{<text x="188" y="95.5" text-anchor="middle" style="font-size:9.5px;fill:#fff;font-weight:600">3 dias</text>||<text x="188" y="95.5" text-anchor="middle" style="font-size:9.5px;fill:#fff;font-weight:600">3 days</text>}}
+            {{<text x="226" y="91" style="font-weight:600">Relatório · Física</text>||<text x="226" y="91" style="font-weight:600">Report · Physics</text>}}
+            {{<text class="m" x="226" y="104">sexta-feira</text>||<text class="m" x="226" y="104">Friday</text>}}
+            <rect class="acs" x="160" y="122" width="56" height="16" rx="8"/>
+            {{<text class="on" x="188" y="133.5" text-anchor="middle" style="font-size:9.5px;font-weight:600">12 dias</text>||<text class="on" x="188" y="133.5" text-anchor="middle" style="font-size:9.5px;font-weight:600">12 days</text>}}
+            {{<text x="226" y="129" style="font-weight:600">Projeto · Full Stack</text>||<text x="226" y="129" style="font-weight:600">Project · Full Stack</text>}}
+            {{<text class="m" x="226" y="142">dia 18</text>||<text class="m" x="226" y="142">on the 18th</text>}}
+            <path class="ln" d="M200,160 L150,170"/>
+            <path class="ln" d="M330,160 V170"/>
+            <rect class="bx" x="10" y="174" width="196" height="52" rx="8"/>
+            <path class="acs" d="M22,206 h15 l-2.5,-3 v-6 a5,5 0 0 0 -10,0 v6 z"/>
+            <circle class="acs" cx="29.5" cy="209" r="2"/>
+            {{<text class="t" x="46" y="195">Prazo em 3 dias</text>||<text class="t" x="46" y="195">Due in 3 days</text>}}
+            {{<text class="m" x="46" y="212">aviso no Windows</text>||<text class="m" x="46" y="212">Windows notification</text>}}
+            <rect class="ac" x="216" y="174" width="174" height="52" rx="8"/>
+            {{<text class="t" x="228" y="195">Tutor com IA</text>||<text class="t" x="228" y="195">AI tutor</text>}}
+            {{<text class="m" x="228" y="212">já leu o enunciado e o PDF</text>||<text class="m" x="228" y="212">already read the brief + PDF</text>}}
+          </svg>

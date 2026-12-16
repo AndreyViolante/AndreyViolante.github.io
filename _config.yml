@@ -1,0 +1,6 @@
+# Arquivos do repositório que o GitHub Pages não deve publicar.
+exclude:
+  - CLAUDE.md
+  - build.py
+  - src
+  - lighthouserc.json

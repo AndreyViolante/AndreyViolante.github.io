@@ -1,0 +1,32 @@
+name: Conferir
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 12 1 * *"
+permissions:
+  contents: read
+jobs:
+  paginas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Páginas geradas, âncoras e arquivos internos
+        run: python build.py --check
+      - name: Links externos
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # O LinkedIn recusa acesso automático.
+          args: --no-progress --root-dir ${{ github.workspace }} --exclude linkedin.com --exclude-mail index.html en/index.html 404.html
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes @lhci/cli@0.15 autorun

@@ -1,10 +1,11 @@
 <!doctype html>
+<!-- Arquivo gerado por build.py. Edite src/pagina.html. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrey Violante · Desenvolvedor Full-Stack</title>
-<meta name="description" content="Portfólio de Andrey Violante: estudante de Engenharia de Software, desenvolvedor full-stack com Python e professor de robótica.">
+<meta name="description" content="Desenvolvedor full-stack com Python e professor de robótica em Maricá, RJ. Estudante de Engenharia de Software em busca de estágio ou vaga júnior.">
 <meta name="theme-color" content="#0c0c0d">
 <meta property="og:title" content="Andrey Violante · Desenvolvedor Full-Stack">
 <meta property="og:description" content="Full-stack com Python, apps com IA e engenharia reversa de hardware.">
@@ -17,486 +18,139 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Andrey Violante, desenvolvedor full-stack">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://andreyviolante.github.io/assets/og.jpg">
 <link rel="canonical" href="https://andreyviolante.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://andreyviolante.github.io/">
 <link rel="alternate" hreflang="en" href="https://andreyviolante.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://andreyviolante.github.io/">
-<link rel="icon" href="https://github.com/AndreyViolante.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0c0c0d; --fg: #efece6; --muted: #8b8881; --line: rgba(239,236,230,.14);
-    --surface: #161618; --accent: #c6f432; --ink: #0c0c0d;
-    --soft: color-mix(in srgb, var(--accent) 14%, transparent);
-    --pad: clamp(16px, 4vw, 56px);
-    --ease: cubic-bezier(.2,.7,.1,1); --swap: .7s cubic-bezier(.2,.7,.1,1);
-  }
-  :root[data-section="kiara"] {
-    --bg: #ebe6ff; --fg: #17122e; --muted: #5f5880; --line: rgba(23,18,46,.14);
-    --surface: #ffffff; --accent: #6d4aff; --ink: #ffffff;
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: #0c0c0d; color: var(--fg);
-    font: 400 17px/1.55 "Inter Tight", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
-  body::before { content: ""; position: fixed; inset: -20vh 0; z-index: -1; pointer-events: none; background: #ebe6ff; opacity: 0; will-change: opacity; transition: opacity var(--swap); }
-  :root[data-section="kiara"] body::before { opacity: 1; }
-  ::selection { background: var(--accent); color: var(--ink); }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  em, .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
-  .mono, .label { font-family: "JetBrains Mono", ui-monospace, monospace; }
-  .label { font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .wrap { padding: 0 var(--pad); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
-  /* grão */
-  .grain {
-    position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* loader */
-  .loader { display: none; }
-  .js .loader {
-    display: flex; position: fixed; inset: 0; z-index: 200; background: #0c0c0d; color: #efece6;
-    flex-direction: column; justify-content: space-between; padding: var(--pad);
-    transition: transform 1s var(--ease);
-  }
-  .loader-top { display: flex; justify-content: space-between; }
-  .loader-count { font-size: clamp(96px, 22vw, 320px); font-weight: 600; line-height: .8; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
-  .loaded .loader { transform: translateY(-100%); pointer-events: none; }
-
-  /* cursor */
-  .cursor { display: none; }
-  .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
-  .has-cursor .cursor { display: block; position: fixed; inset: 0; z-index: 150; pointer-events: none; }
-  .cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; border-radius: 50%; will-change: transform; }
-  .cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--fg); }
-  .cursor-ring {
-    width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1px solid var(--fg);
-    display: grid; place-items: center; transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background-color .35s, border-color .35s;
-  }
-  .cursor-label { font: 500 11px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); opacity: 0; transition: opacity .2s; white-space: nowrap; }
-  .cursor.is-big .cursor-ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--accent); border-color: var(--accent); }
-  .cursor.is-big .cursor-label { opacity: 1; }
-  .cursor.is-big .cursor-dot { opacity: 0; }
-  .cursor.is-link .cursor-ring { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
-
-  /* nav */
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 80; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-    padding: 18px var(--pad); mix-blend-mode: difference; color: #fff; transition: transform .5s var(--ease);
-  }
-  .nav.is-hidden { transform: translateY(-110%); }
-  .logo { font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
-  .logo sup { font-size: 10px; font-weight: 500; }
-  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
-  .nav ul a { position: relative; }
-  .nav ul a span { font-family: "JetBrains Mono", monospace; font-size: 10px; opacity: .6; margin-right: 4px; }
-  .nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
-  .nav ul a:hover::after { transform: scaleX(1); transform-origin: left; }
-  .nav-meta { justify-self: end; display: flex; align-items: center; gap: 10px; font: 500 12px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
-  .lang { padding: 5px 9px; border: 1px solid currentColor; border-radius: 999px; font-size: 11px; letter-spacing: .08em; margin-right: 6px; }
-  .lang:hover { background: #fff; color: #000; }
-  @media (hover: none) { .lang { padding: 9px 12px; } }
-  .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #c6f432; }
-  .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(198,244,50,.6); animation: pulse 2s infinite; }
-  @keyframes pulse { 70%, 100% { transform: scale(3.5); opacity: 0; } }
-  @media (max-width: 820px) { .nav ul { display: none; } .nav { grid-template-columns: 1fr auto; } }
-  @media (max-width: 420px) { .nav-meta .clock-nav { display: none; } }
-
-  /* hero */
-  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-top: 96px; padding-bottom: 28px; position: relative; }
-  .hero-meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .hero-title { margin: 0; font-weight: 600; font-size: clamp(68px, 17.5vw, 290px); line-height: .84; letter-spacing: -.055em; }
-  .hero-title .line { display: block; overflow: hidden; padding-bottom: .04em; }
-  .hero-title .line > span { display: inline-flex; align-items: center; gap: .12em; will-change: transform, translate; }
-  .hero-title .l2 { text-align: right; }
-  .hero-title em { font-size: 1.08em; letter-spacing: -.035em; }
-  .hero-photo { height: 1em; width: auto; margin-left: -.04em; flex: none; align-self: flex-end; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 18%, #000 84%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 18%, #000 84%, transparent 100%); mask-composite: intersect; }
-  .hero-foot { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 32px; align-items: end; margin-top: 28px; }
-  .hero-foot p { margin: 0; max-width: 40ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; }
-  .roles { list-style: none; margin: 0; padding: 0; font: 500 12px/1.9 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .roles li::before { content: "→ "; color: var(--accent); }
-  .scroll-cue { display: flex; align-items: center; gap: 10px; }
-  .scroll-cue i { display: block; width: 1px; height: 46px; background: var(--line); position: relative; overflow: hidden; }
-  .scroll-cue i::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 40%; background: var(--fg); transform: translateY(-100%); animation: drip 1.8s var(--ease) infinite; }
-  @keyframes drip { to { transform: translateY(250%); } }
-  @media (max-width: 760px) { .hero-foot { grid-template-columns: 1fr; gap: 20px; } .scroll-cue { display: none; } }
-  @media (max-width: 600px) { .hero-title { font-size: 20vw; } .hero-photo { height: .78em; } }
-
-  .js .hero-title .line > span { transform: translateY(105%); transition: transform 1.2s var(--ease); }
-  .js .hero-title .l2 > span { transition-delay: .1s; }
-  .js .hero-meta, .js .hero-foot { opacity: 0; transition: opacity 1s .5s; }
-  .loaded .hero-title .line > span { transform: none; }
-  .loaded .hero-meta, .loaded .hero-foot { opacity: 1; }
-
-  /* marquee */
-  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 18px 0; }
-  .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-  .marquee span { font-size: clamp(34px, 6vw, 84px); font-weight: 500; letter-spacing: -.035em; white-space: nowrap; padding-right: .5em; }
-  .marquee span:nth-child(even) { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--muted); }
-  .marquee b { color: var(--accent); font-weight: 400; padding-right: .5em; font-size: clamp(24px, 4vw, 56px); align-self: center; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-  .js .marquee:not(.live) .marquee-track, .js .scroll-cue:not(.live) i::after, .js .phone-stage:not(.live) img, .js .est:not(.live) .flow, .nav.is-hidden .pulse::after { animation-play-state: paused !important; }
-
-  /* seções */
-  section { position: relative; }
-  .sec { padding-top: clamp(96px, 16vh, 180px); padding-bottom: clamp(96px, 16vh, 180px); }
-  .sec-head { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 18px; margin-bottom: clamp(48px, 8vh, 96px); }
-
-  .reveal { opacity: 1; }
-  .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
-  .js .reveal.in { opacity: 1; transform: none; }
-
-  /* sobre */
-  .manifesto { margin: 0; font-size: clamp(30px, 4.6vw, 70px); line-height: 1.08; letter-spacing: -.035em; font-weight: 500; max-width: 18em; }
-  .manifesto em { color: var(--accent); }
-  .js .manifesto .w { opacity: .14; transition: opacity .25s linear; }
-  .js .manifesto .w.lit { opacity: 1; }
-  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: clamp(64px, 10vh, 120px); }
-  .facts div { border-top: 1px solid var(--line); padding-top: 16px; }
-  .facts dt { margin-bottom: 8px; }
-  .facts dd { margin: 0; font-size: 19px; line-height: 1.35; }
-  @media (max-width: 820px) { .facts { grid-template-columns: 1fr 1fr; } }
-  .trail { margin-top: clamp(64px, 10vh, 120px); }
-  .trail h3 { margin: 0 0 8px; font-weight: 500; }
-  .trail ol { list-style: none; margin: 0; padding: 0; }
-  .trail li { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
-  .trail .when { font: 500 13px/1.6 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
-  .trail b { display: block; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
-  .trail p { margin: 6px 0 0; color: var(--muted); max-width: 60ch; }
-  @media (max-width: 600px) { .trail li { grid-template-columns: 1fr; gap: 6px; } }
-
-  /* trabalhos */
-  .work-title { margin: 0 0 clamp(48px, 8vh, 96px); font-size: clamp(56px, 11vw, 180px); line-height: .9; letter-spacing: -.05em; font-weight: 600; }
-  .work-title sup { font: 500 .14em/1 "JetBrains Mono", monospace; letter-spacing: 0; vertical-align: top; margin-left: .2em; color: var(--muted); }
-
-  .case { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 110px); padding: clamp(48px, 10vh, 120px) 0; border-top: 1px solid var(--line); }
-  .case-media { position: sticky; top: 10vh; height: 80vh; display: flex; align-items: center; justify-content: center; }
-  .case-body { padding: 6vh 0; }
-  .case-index { display: flex; justify-content: space-between; margin-bottom: 28px; }
-  .case-title { margin: 0; font-size: clamp(56px, 8vw, 128px); line-height: 1; padding-bottom: .06em; letter-spacing: -.05em; font-weight: 600; }
-  .case-body .case-tag { margin: 28px 0 36px; max-width: 26ch; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; color: var(--muted); }
-  .case-body p { margin: 0 0 18px; max-width: 46ch; font-size: 18px; color: color-mix(in srgb, var(--fg) 82%, var(--bg)); }
-  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 40px 0; }
-  .meta div { border-top: 1px solid var(--line); padding: 14px 0; }
-  .meta dt { margin-bottom: 4px; }
-  .meta dd { margin: 0; font-size: 16px; }
-  .cta {
-    display: inline-flex; align-items: center; gap: 12px; padding: 18px 28px; border-radius: 999px;
-    background: var(--accent); color: var(--ink); font-weight: 600; font-size: 16px; will-change: transform;
-    transition: background-color var(--swap), color var(--swap);
-  }
-  .cta .arr { display: inline-block; transition: transform .4s var(--ease); }
-  .cta:hover .arr { transform: translate(3px, -3px) rotate(0deg); }
-  @media (max-width: 900px) {
-    .case { grid-template-columns: 1fr; }
-    .case-media { position: relative; top: 0; height: auto; padding: 24px 0; }
-    .case-est .case-media {
-      order: -1; position: sticky; top: 0; z-index: 3; padding: 64px 0 18px;
-      background: #0c0c0d;
-    }
-    .case-est .case-media::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #ebe6ff; opacity: 0; transition: opacity var(--swap); }
-    :root[data-section="kiara"] .case-est .case-media::before { opacity: 1; }
-    :root[data-section="kiara"] .case-est .case-media::after { opacity: 0; }
-    .case-est .case-media::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 36px; background: linear-gradient(#0c0c0d, transparent); pointer-events: none; transition: opacity var(--swap); }
-    .case-est .est { width: auto; height: min(38vh, 380px); max-width: 100%; }
-    .case-est .case-body { padding-top: 0; }
-  }
-
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-  .cta.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 17px 27px; }
-  .ul { border-bottom: 1px solid currentColor; }
-  .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: clamp(24px, 6vh, 64px); }
-  .shot { display: block; }
-  .shot-img { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; will-change: transform; transition: transform .7s var(--ease); }
-  .shot img { display: block; width: 100%; height: auto; will-change: transform; }
-  .shot:hover .shot-img { transform: translateY(-6px); }
-  .shot-cap { display: block; margin-top: 14px; color: var(--muted); font-size: 16px; }
-  .shot-cap b { display: block; color: var(--fg); font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
-  @media (max-width: 760px) { .lab { grid-template-columns: 1fr; } }
-
-
-  .work-title sup, #trabalhos .sec-head .label, .case-kiara :is(.label, .case-title, p, dd), .case-est :is(.case-index, .case-title, .case-tag) { transition: color var(--swap); }
-  .js .work-title.reveal { transition: opacity 1s var(--ease), transform 1s var(--ease), color var(--swap); }
-
-  /* kiara */
-  .phone-stage { position: relative; width: min(100%, 420px); padding: 4% 0; }
-  .phone-stage img { width: 74%; height: auto; margin: 0 auto; filter: drop-shadow(0 30px 60px rgba(40, 20, 120, .25)); animation: float 6s ease-in-out infinite; }
-  @keyframes float { 50% { transform: translateY(-14px); } }
-  .bubble {
-    position: absolute; max-width: 240px; padding: 12px 16px; border-radius: 18px; font-size: 14.5px; line-height: 1.35; font-weight: 500;
-    background: var(--surface); color: var(--fg); box-shadow: 0 14px 40px rgba(23, 18, 46, .14);
-  }
-  .bubble small { display: block; font: 500 10px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .06em; opacity: .6; margin-bottom: 6px; }
-  .bubble.me { background: var(--accent); color: var(--ink); }
-  .b1 { top: 14%; left: -6%; border-bottom-left-radius: 4px; }
-  .b2 { top: 44%; right: -8%; border-bottom-right-radius: 4px; }
-  .b3 { bottom: 12%; left: 0; border-bottom-left-radius: 4px; }
-  .js .bubble { opacity: 0; transform: translateY(16px) scale(.96); transition: opacity .6s var(--ease), transform .6s var(--ease), background-color var(--swap), color var(--swap); }
-  .js .case-kiara.in .bubble { opacity: 1; transform: none; }
-  .js .case-kiara.in .b2 { transition-delay: .7s, .7s, 0s, 0s; }
-  .js .case-kiara.in .b3 { transition-delay: 1.4s, 1.4s, 0s, 0s; }
-  @media (max-width: 900px) {
-    .phone-stage { display: flex; flex-direction: column; gap: 10px; padding: 0; }
-    .phone-stage img { width: 78%; }
-    .bubble { position: static; max-width: 82%; }
-    .bubble.me { align-self: flex-end; border-bottom-left-radius: 18px; border-bottom-right-radius: 4px; }
-    .b2 { align-self: flex-start; border-bottom-right-radius: 18px; border-bottom-left-radius: 4px; }
-    .b1 { margin-top: 20px; }
-  }
-  @media (max-width: 520px) { .bubble { font-size: 14px; padding: 10px 14px; } }
-
-  /* est-lab: diagrama por etapas */
-  .est { width: min(100%, 520px); height: auto; }
-  .est text { font-family: "Inter Tight", sans-serif; font-size: 13px; fill: var(--fg); transition: fill var(--swap); }
-  .est .m { fill: var(--muted); font-size: 11px; font-family: "JetBrains Mono", monospace; letter-spacing: .02em; }
-  .est .t { font-weight: 600; font-size: 15px; }
-  .est .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; }
-  .est .hl { fill: var(--accent); font-weight: 600; }
-  .est .nb { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; transition: stroke .5s, fill var(--swap); }
-  .est .chip { fill: none; stroke: var(--line); }
-  .est .chip.on { fill: var(--accent); stroke: var(--accent); }
-  .est .chip-t { font-family: "JetBrains Mono", monospace; font-size: 9.5px; fill: var(--muted); }
-  .est .chip-t.on { fill: var(--ink); font-weight: 600; }
-  .est .body { fill: var(--soft); stroke: var(--accent); stroke-width: 1.4; }
-  .est .wheel { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
-  .est .eye { fill: var(--accent); }
-  .est .trk { stroke: var(--fg); stroke-width: 4; stroke-linecap: round; }
-  .est .flow { stroke: var(--line); stroke-width: 2; fill: none; stroke-dasharray: 4 5; }
-  .est .n { transition: opacity .6s var(--ease); }
-  .js .est .n { opacity: .25; }
-  .js .est[data-step="1"] .n1, .js .est[data-step="2"] .n2, .js .est[data-step="3"] .n3, .js .est[data-step="4"] .n4 { opacity: 1; }
-  .js .est[data-step="1"] .n1 .nb, .js .est[data-step="2"] .n2 .nb, .js .est[data-step="3"] .n3 .nb, .js .est[data-step="4"] .n4 .nb { stroke: var(--accent); }
-  .js .est[data-step="2"] .f1, .js .est[data-step="3"] .f2, .js .est[data-step="4"] .f3 { stroke: var(--accent); animation: dash 1s linear infinite; }
-  @keyframes dash { to { stroke-dashoffset: -18; } }
-  .steps { list-style: none; margin: 40px 0; padding: 0; counter-reset: s; }
-  .steps li { padding: 22px 0 22px 56px; border-top: 1px solid var(--line); position: relative; transition: opacity .5s; }
-  .steps li::before { counter-increment: s; content: "0" counter(s); position: absolute; left: 0; top: 24px; font: 500 12px/1 "JetBrains Mono", monospace; color: var(--accent); }
-  .steps h4 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
-  .steps p { margin: 0 !important; font-size: 16px !important; }
-  .js .steps li { opacity: .35; }
-  .js .steps li.on { opacity: 1; }
-
-  /* outros projetos */
-  .index { margin-top: clamp(64px, 12vh, 140px); }
-  .row {
-    display: grid; grid-template-columns: 60px 1.7fr 1.1fr auto; gap: 24px; align-items: center;
-    padding: 30px 0; border-top: 1px solid var(--line); position: relative;
-  }
-  .index .row:last-child { border-bottom: 1px solid var(--line); }
-  .row-num { font: 500 12px/1 "JetBrains Mono", monospace; color: var(--muted); }
-  .row-name { font-size: clamp(32px, 4.4vw, 66px); white-space: nowrap; font-weight: 600; letter-spacing: -.045em; line-height: 1; transition: transform .6s var(--ease), color .3s; }
-  .row-desc { color: var(--muted); font-size: 16px; max-width: 44ch; }
-  .row-desc span { display: block; margin-top: 6px; font: 500 11px/1.4 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--fg); }
-  .row-arr { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 20px; transition: background-color .3s, color .3s, transform .5s var(--ease), border-color .3s; }
-  .row:hover .row-name { transform: translateX(16px); }
-  .row:hover .row-arr { background: var(--accent); color: var(--ink); border-color: var(--accent); transform: rotate(-45deg); }
-  .row-fig { display: none; }
-  @media (hover: none), (max-width: 820px) {
-    .row { grid-template-columns: 1fr auto; }
-    .row-name { white-space: normal; }
-    .row-num { grid-column: 1 / -1; }
-    .row-desc { grid-column: 1 / -1; }
-    .row-fig { display: block; grid-column: 1 / -1; background: var(--surface); border-radius: 16px; padding: 12px; }
-  }
-  .preview {
-    position: fixed; left: 0; top: 0; z-index: 70; width: 400px; padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line);
-    box-shadow: 0 30px 80px rgba(0,0,0,.45); pointer-events: none; opacity: 0; transform: scale(.85);
-    transition: opacity .3s, transform .45s var(--ease); will-change: transform, translate;
-  }
-  .preview.on { opacity: 1; transform: scale(1); }
-
-  /* diagramas pequenos (outros projetos) */
-  .dg { width: 100%; height: auto; display: block; }
-  .dg text { font-family: "Inter Tight", system-ui, sans-serif; font-size: 11px; fill: var(--fg); }
-  .dg .t { font-weight: 600; font-size: 12.5px; }
-  .dg .m { fill: var(--muted); font-size: 10px; }
-  .dg .mono { font-family: "JetBrains Mono", monospace; }
-  .dg .on { fill: var(--ink); font-weight: 500; }
-  .dg .hl { fill: var(--accent); font-weight: 700; }
-  .dg .bx { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
-  .dg .ac { fill: var(--soft); stroke: var(--accent); stroke-width: 1.2; }
-  .dg .acs { fill: var(--accent); }
-  .dg .fl { fill: var(--line); }
-  .dg .ink { fill: var(--fg); }
-  .dg .ln { stroke: var(--muted); stroke-width: 1.4; fill: none; marker-end: url(#arr); }
-  .dg .reg { fill: var(--soft); stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 3; }
-  .dg .face { stroke: var(--fg); stroke-width: 1.4; fill: none; stroke-linecap: round; }
-  .arrhead { fill: var(--muted); }
-
-  /* stack */
-  .stack { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
-  .stack h3 { margin: 0 0 18px; font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: clamp(30px, 3vw, 44px); letter-spacing: -.01em; line-height: 1; }
-  .stack ul { list-style: none; margin: 0; padding: 0; }
-  .stack li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 18px; display: flex; justify-content: space-between; transition: padding .4s var(--ease), color .3s; }
-  .stack li::after { content: "↗"; opacity: 0; transition: opacity .3s; color: var(--accent); }
-  .stack li:hover { padding-left: 10px; }
-  .stack li:hover::after { opacity: 1; }
-  @media (max-width: 900px) { .stack { grid-template-columns: 1fr 1fr; row-gap: 48px; } }
-
-  /* contato */
-  .contact { padding-bottom: 40px; }
-  .contact-title { margin: 0; font-size: clamp(72px, 15vw, 250px); line-height: .86; letter-spacing: -.055em; font-weight: 600; }
-  .contact-title em { color: var(--accent); }
-  .contact-row { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; margin-top: clamp(40px, 8vh, 80px); }
-  .contact-row p { margin: 0; max-width: 32ch; font-size: clamp(18px, 1.6vw, 22px); }
-  .big-btn {
-    width: clamp(150px, 16vw, 210px); aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: var(--ink);
-    display: grid; place-items: center; text-align: center; font-weight: 600; font-size: 17px; line-height: 1.2; will-change: transform;
-  }
-  .links { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 56px; font-size: 18px; }
-  .links a { position: relative; }
-  .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform-origin: left; transition: transform .4s var(--ease); }
-  .links a:hover::after { transform: scaleX(0); transform-origin: right; }
-  footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px var(--pad); border-top: 1px solid var(--line); }
-  footer a:hover { color: var(--accent); }
-  @media (hover: none) { .links a, footer a { display: inline-block; padding: 12px 0; } footer { align-items: center; } .logo { display: inline-block; padding: 12px 12px 12px 0; } .ul { padding: 8px 0; border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-    .js .reveal, .js .bubble { opacity: 1; transform: none; }
-    .js .manifesto .w { opacity: 1; }
-  }
-</style>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Andrey Violante",
+  "url": "https://andreyviolante.github.io/",
+  "jobTitle": "Desenvolvedor Full-Stack",
+  "email": "mailto:andreyviolante@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Maricá", "addressRegion": "RJ", "addressCountry": "BR" },
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Universidade de Vassouras" },
+  "knowsAbout": ["Python", "Django", "JavaScript", "TypeScript", "React Native", "PostgreSQL"],
+  "sameAs": ["https://github.com/AndreyViolante", "https://www.linkedin.com/in/andrey-violante"]
+}
+</script>
 <script>document.documentElement.classList.add("js");</script>
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
 
-<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="loader" aria-hidden="true">
-  <div class="loader-top label" style="color:#8b8881"><span>Andrey Violante</span><span>Portfólio · 2026</span></div>
-  <div class="loader-count" id="count">0</div>
-</div>
-
-<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label"></span></span></div>
-
-<header class="nav" id="nav">
-  <a href="#topo" class="logo" data-cursor-link>AV<sup>©</sup></a>
-  <ul>
-    <li><a href="#sobre" data-cursor-link><span>01</span>Sobre</a></li>
-    <li><a href="#trabalhos" data-cursor-link><span>02</span>Trabalhos</a></li>
-    <li><a href="#stack" data-cursor-link><span>03</span>Stack</a></li>
-    <li><a href="#contato" data-cursor-link><span>04</span>Contato</a></li>
-    <li><a href="assets/curriculo-andrey-violante.pdf" download data-cursor-link><span>05</span>Currículo</a></li>
-  </ul>
-  <div class="nav-meta"><a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version" data-cursor-link>EN</a><span class="pulse"></span><span>Disponível</span><span class="clock-nav">· <span data-clock>--:--</span> BRT</span></div>
+<header class="nav" id="topo">
+  <a href="#topo" class="logo" aria-label="AV, início">AV</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#trabalhos">Trabalhos</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a href="/assets/curriculo-andrey-violante.pdf">Currículo</a></li>
+      <li><a class="lang" href="/en/" hreflang="en" lang="en" aria-label="EN, English version">EN</a></li>
+    </ul>
+  </nav>
 </header>
 
-<main id="topo">
+<main id="conteudo">
 
   <section class="hero wrap">
-    <div class="hero-meta label">
-      <span>(Portfólio — 2026)</span>
-      <span>Engenharia de Software</span>
-      <span>Brasil</span>
-    </div>
+    <p class="label hero-status"><span class="pulse"></span>Disponível para estágio ou vaga júnior</p>
     <h1 class="hero-title">
-      <span class="sr">Andrey Violante</span>
-      <span class="line l1" aria-hidden="true"><span id="t1">Andrey <img class="hero-photo" id="photo" src="assets/andrey.webp" alt="" width="740" height="600"></span></span>
-      <span class="line l2" aria-hidden="true"><span id="t2"><em>Violante</em></span></span>
+      <span class="line">Andrey <img class="hero-photo" src="/assets/andrey.webp" alt="" width="740" height="600" fetchpriority="high"></span>
+      <span class="line l2"><em>Violante</em></span>
     </h1>
     <div class="hero-foot">
-      <p>Desenvolvedor full-stack com Python e professor de robótica. Construo sistemas para entender como eles funcionam por dentro.</p>
-      <ul class="roles">
-        <li>APIs, bancos e mensageria</li>
-        <li>Apps com IA</li>
-        <li>Engenharia reversa de hardware</li>
-      </ul>
-      <div class="scroll-cue label"><i></i>Role</div>
+      <div>
+        <p>Desenvolvedor full-stack com Python e professor de robótica. Fiz um compilador para um robô sem documentação e uma assistente que ajuda alunos do 6º ao 9º ano a praticar inglês.</p>
+        <p class="hero-place">Maricá, RJ · presencial, híbrido ou remoto</p>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="#trabalhos">Ver projetos</a>
+        <a class="cta ghost" href="/assets/curriculo-andrey-violante.pdf">Currículo (PDF)</a>
+      </div>
     </div>
   </section>
 
-  <div class="marquee" aria-label="Tecnologias">
-    <div class="marquee-track">
-      <span>Python</span><b>✦</b><span>FastAPI</span><b>✦</b><span>Django</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>MongoDB</span><b>✦</b><span>RabbitMQ</span><b>✦</b><span>Kafka</span><b>✦</b><span>Docker</span><b>✦</b><span>React</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>React Native</span><b>✦</b><span>TypeScript</span><b>✦</b><span>Kotlin</span><b>✦</b><span>Arduino</span><b>✦</b><span aria-hidden="true">Python</span><b>✦</b><span aria-hidden="true">FastAPI</span><b>✦</b><span aria-hidden="true">Django</span><b>✦</b><span aria-hidden="true">PostgreSQL</span><b>✦</b><span aria-hidden="true">MongoDB</span><b>✦</b><span aria-hidden="true">RabbitMQ</span><b>✦</b><span aria-hidden="true">Kafka</span><b>✦</b><span aria-hidden="true">Docker</span><b>✦</b><span aria-hidden="true">React</span><b>✦</b><span aria-hidden="true">HTML</span><b>✦</b><span aria-hidden="true">CSS</span><b>✦</b><span aria-hidden="true">React Native</span><b>✦</b><span aria-hidden="true">TypeScript</span><b>✦</b><span aria-hidden="true">Kotlin</span><b>✦</b><span aria-hidden="true">Arduino</span><b>✦</b>
-    </div>
-  </div>
-
   <section id="sobre" class="sec wrap">
-    <div class="sec-head"><span class="label">(01) Sobre</span><span class="label">Quem sou</span></div>
-    <p class="manifesto" id="manifesto">Gosto de abrir a caixa-preta. Estudo Engenharia de Software com foco em desenvolvimento <em>full-stack</em>: da interface às APIs, bancos de dados e serviços que conversam por mensageria. Já fiz um compilador para um robô que <em>ninguém documentou</em>, um app de finanças que lê as notificações do banco e uma assistente de inglês que ensina <em>perguntando</em>. Também sou professor de robótica, e isso me ensinou a explicar o difícil de um jeito simples.</p>
-    <dl class="facts">
-      <div class="reveal"><dt class="label">Formação</dt><dd>Engenharia de Software, 6º período</dd></div>
-      <div class="reveal"><dt class="label">Foco</dt><dd>Full-stack com Python</dd></div>
-      <div class="reveal"><dt class="label">Idiomas</dt><dd>Português e inglês avançado</dd></div>
-      <div class="reveal"><dt class="label">Procurando</dt><dd>Estágio ou vaga de full-stack júnior</dd></div>
-    </dl>
-    <div class="trail">
-      <h3 class="label">Trajetória</h3>
-      <ol>
-        <li class="reveal"><span class="when">Ago 2023</span><div><b>Professor de robótica</b><p>Prefeitura Municipal de Maricá. Aulas de robótica e programação e preparação de equipe para a OBR.</p></div></li>
-        <li class="reveal"><span class="when">2026</span><div><b>EST-LAB</b><p>Compilador e linguagem em português para programar o robô das aulas, com simulador e versão no navegador.</p></div></li>
-        <li class="reveal"><span class="when">2026</span><div><b>Hi, Kiara!</b><p>Assistente de inglês com IA, apresentada na VI Mostra Pedagógica de Maricá.</p></div></li>
-        <li class="reveal"><span class="when">Hoje</span><div><b>Engenharia de Software</b><p>6º período na Universidade de Vassouras, com foco em desenvolvimento full-stack.</p></div></li>
-      </ol>
-    </div>
+    <h2 class="sec-head label">Sobre</h2>
+    <p class="manifesto">Gosto de abrir a caixa-preta: entender como um sistema funciona por dentro e construir a partir daí. Dar aula de robótica me ensinou a explicar <em>o difícil de um jeito simples</em>.</p>
+    <ol class="trail">
+      <li><span class="when">2023 – hoje</span><div><h3>Professor de robótica</h3><p>Prefeitura Municipal de Maricá. Aulas de robótica e programação e preparação de equipes de Nível 1 para a Olimpíada Brasileira de Robótica (OBR).</p><p>Como técnico: medalhas de Robustez e Inovação na Estadual RJ (2024) e 2º lugar no Resgate Nível 1 da Regional de Maricá (2025).</p></div></li>
+      <li><span class="when">2024 – 2027</span><div><h3>Engenharia de Software</h3><p>Universidade de Vassouras, 6º período. Conclusão prevista para dezembro de 2027.</p></div></li>
+      <li><span class="when">Idiomas</span><div><h3>Português e inglês avançado</h3></div></li>
+    </ol>
   </section>
 
   <section id="trabalhos" class="sec wrap">
-    <div class="sec-head"><span class="label">(02) Trabalhos</span><span class="label">2026</span></div>
-    <h2 class="work-title reveal">Trabalhos <em>selecionados</em><sup>(06)</sup></h2>
+    <h2 class="work-title">Trabalhos <em>selecionados</em></h2>
 
     <article class="case case-kiara" id="kiara">
       <div class="case-media">
         <div class="phone-stage">
-          <img src="assets/hi-kiara-app.png" alt="Tela inicial do Hi, Kiara! com a Kiara, assistente virtual de inglês" width="588" height="856">
-          <div class="bubble me b1"><small>Aluno</small>How do I say “eu fui” in English?</div>
-          <div class="bubble b2"><small>Kiara</small>Good question! How do you say “eu vou”?</div>
-          <div class="bubble me b3"><small>Aluno</small>I go! So… I went?</div>
+          <img src="/assets/hi-kiara-app.webp" alt="Tela inicial do Hi, Kiara! com a Kiara, assistente virtual de inglês" width="588" height="856" loading="lazy">
+          <div class="chat">
+            <p class="bubble me"><small>Aluno</small><span lang="en">How do I say “<span lang="pt-BR">eu fui</span>” in English?</span></p>
+            <p class="bubble"><small>Kiara</small><span lang="en">Good question! How do you say “<span lang="pt-BR">eu vou</span>”?</span></p>
+            <p class="bubble me"><small>Aluno</small><span lang="en">I go! So… I went?</span></p>
+          </div>
         </div>
       </div>
       <div class="case-body">
-        <div class="case-index label"><span>01 / 06</span><span>Web e mobile · IA</span></div>
-        <h3 class="case-title"><a href="https://hi-kiara.vercel.app" target="_blank" rel="noopener" data-cursor="Abrir">Hi, Kiara!</a></h3>
+        <p class="label">Web e mobile · IA</p>
+        <h3 class="case-title">Hi, Kiara!</h3>
         <p class="case-tag serif">Uma assistente que ensina inglês fazendo perguntas, não dando respostas.</p>
-        <p>Assistente virtual para alunos do 6º ao 9º ano praticarem inglês conversando por voz ou por texto, no ritmo de cada um. O aluno escolhe o ano, os temas do currículo e um modo: explicação, questões críticas ou role-play, em que a Kiara vira um personagem e o aluno ganha uma missão.</p>
-        <p>O método é socrático: ela pergunta antes de responder, para o aluno pensar e tentar. No fim, um resumo traz as correções, as palavras novas e o treino de pronúncia, pronto para imprimir.</p>
-        <p>Virou uma ferramenta de sala de aula, com painel do professor por turma, progresso e medalhas, opções de acessibilidade e regras de segurança para menores de idade. As conversas não ficam guardadas no servidor.</p>
+        <p>Alunos do 6º ao 9º ano praticam inglês por voz ou texto. Eles escolhem os temas do currículo e um modo: explicação, questões críticas ou role-play. O professor acompanha a turma por um painel.</p>
+        <h4>Decisões técnicas</h4>
+        <ul class="notes">
+          <li><b>Modelo reserva escolhido por teste.</b> Se o modelo principal atinge a cota, falha ou passa de 15 segundos, outro responde. O candidato menor foi descartado porque não manteve as regras de segurança.</li>
+          <li><b>Privacidade de menores.</b> As conversas não são guardadas no servidor. O painel recebe só apelido e números das práticas.</li>
+          <li><b>Chave e instruções só no servidor.</b> O app envia as escolhas da prática e a conversa; a função monta o pedido ao modelo.</li>
+          <li><b>Publicação só depois dos testes.</b> Jest e Playwright, em Chromium e WebKit.</li>
+        </ul>
         <dl class="meta">
-          <div><dt class="label">Contexto</dt><dd>Projeto de escola, apresentado na Mostra Pedagógica de Maricá</dd></div>
-          <div><dt class="label">Status</dt><dd>No ar</dd></div>
+          <div><dt class="label">Meu papel</dt><dd>Todo o software. Projeto com Julianne Cortez</dd></div>
+          <div><dt class="label">Contexto</dt><dd>E.M. Vereador João da Silva Bezerra, VI Mostra Pedagógica de Maricá</dd></div>
           <div><dt class="label">Stack</dt><dd>React Native, Expo, TypeScript, Vercel, Postgres</dd></div>
-          <div><dt class="label">IA</dt><dd>LLM, reconhecimento e síntese de voz</dd></div>
+          <div><dt class="label">Código</dt><dd>Repositório privado, app aberto</dd></div>
         </dl>
-        <a class="cta magnetic" href="https://hi-kiara.vercel.app" target="_blank" rel="noopener" data-cursor="Abrir">Abrir o app <span class="arr">↗</span></a>
+        <a class="cta" href="https://hi-kiara.vercel.app">Abrir o app <span aria-hidden="true">↗</span></a>
       </div>
     </article>
 
     <article class="case case-est" id="est">
       <div class="case-body">
-        <div class="case-index label"><span>02 / 06</span><span>Engenharia reversa · Educação</span></div>
-        <h3 class="case-title"><a href="https://andreyviolante.github.io/est-robot/" target="_blank" rel="noopener" data-cursor="Abrir">EST-LAB</a></h3>
+        <p class="label">Engenharia reversa · Educação</p>
+        <h3 class="case-title">EST-LAB</h3>
         <p class="case-tag serif">Python em português para um robô que não tinha documentação nenhuma.</p>
-        <p>O robô educacional Dr. Luck EST só podia ser programado por uma IDE fechada. Comecei pelos bytes que passavam pelo cabo USB e cheguei a uma ferramenta gratuita e de código aberto para aulas de robótica.</p>
+        <p>O robô Dr. Luck EST só podia ser programado por uma IDE fechada. Comecei pelos bytes do cabo USB e cheguei a uma ferramenta gratuita para aulas, com editor, blocos e simulador no navegador.</p>
         <ol class="steps">
           <li data-step="1"><h4>Captura</h4><p>Gravei o tráfego USB entre a IDE oficial e o robô, programa por programa, para comparar o que mudava em cada envio.</p></li>
-          <li data-step="2"><h4>Protocolo</h4><p>Mapeei o protocolo HID: relatórios de 1025 bytes e um envio em 7 pacotes, de SELECT até DOWNLOAD.</p></li>
-          <li data-step="3"><h4>Compilador</h4><p>Escrevi um compilador que transforma Python no binário da máquina virtual do robô. Ele é testado byte a byte contra a IDE oficial: 13 de 13 programas idênticos.</p></li>
-          <li data-step="4"><h4>Upload</h4><p>Com um atalho no VS Code, o programa vai direto para o robô pelo USB, sem a IDE proprietária. Os comandos são em português, e os erros também.</p></li>
+          <li data-step="2"><h4>Protocolo</h4><p>Mapeei o protocolo HID: relatórios de 1025 bytes e, num programa pequeno, um envio em 7 pacotes.</p></li>
+          <li data-step="3"><h4>Compilador</h4><p>Sem documentação, a única referência era a IDE. Compilei 13 programas nela e uso a saída como gabarito: um byte diferente reprova o teste. Hoje os 13 saem idênticos.</p></li>
+          <li data-step="4"><h4>Upload</h4><p>Com um atalho no VS Code, o programa vai direto para o robô pelo USB. Os comandos são em português, e os erros também.</p></li>
         </ol>
         <dl class="meta">
-          <div><dt class="label">Versão</dt><dd>0.1.6, com licença MIT</dd></div>
-          <div><dt class="label">Para quem</dt><dd>Professores, alunos e equipes da OBR</dd></div>
-          <div><dt class="label">Material</dt><dd>Guia do professor com 8 aulas e guia da OBR</dd></div>
-          <div><dt class="label">Registro</dt><dd><a class="ul" href="https://doi.org/10.5281/zenodo.23692767" target="_blank" rel="noopener" data-cursor-link>DOI no Zenodo</a></dd></div>
+          <div><dt class="label">Para a aula</dt><dd>15 desafios com correção automática, guia com 8 aulas e uso sem internet</dd></div>
+          <div><dt class="label">Qualidade</dt><dd>Testes automáticos no GitHub Actions</dd></div>
+          <div><dt class="label">Versão</dt><dd><a class="ul" href="https://github.com/AndreyViolante/est-robot/releases/latest">Ver a mais recente</a>, licença MIT</dd></div>
+          <div><dt class="label">Registro</dt><dd><a class="ul" href="https://doi.org/10.5281/zenodo.23692767">DOI no Zenodo</a></dd></div>
         </dl>
         <div class="cta-row">
-          <a class="cta magnetic" href="https://andreyviolante.github.io/est-robot/programar/" target="_blank" rel="noopener" data-cursor="Abrir">Programar no navegador <span class="arr">↗</span></a>
-          <a class="cta ghost magnetic" href="https://github.com/AndreyViolante/est-robot" target="_blank" rel="noopener" data-cursor="Código">Ver o código <span class="arr">↗</span></a>
+          <a class="cta" href="https://andreyviolante.github.io/est-robot/programar/">Programar no navegador <span aria-hidden="true">↗</span></a>
+          <a class="cta ghost" href="https://github.com/AndreyViolante/est-robot">Ver o código <span aria-hidden="true">↗</span></a>
         </div>
+        <p class="note">O envio pelo VS Code já foi testado no robô. O envio pelo navegador, ainda não.</p>
       </div>
       <div class="case-media">
         <svg class="est" viewBox="0 0 480 540" role="img" aria-label="Etapas do EST-LAB: captura USB, protocolo HID, compilador e upload para o robô">
@@ -549,24 +203,45 @@
     </article>
 
     <div class="lab">
-      <a class="shot reveal" href="https://andreyviolante.github.io/est-robot/programar/" target="_blank" rel="noopener" data-cursor="Abrir">
-        <span class="shot-img"><img src="assets/est-blocos.webp" alt="Página de programar do EST-LAB com blocos à esquerda e o Python gerado à direita" width="1400" height="800" loading="lazy"></span>
+      <a class="shot" href="https://andreyviolante.github.io/est-robot/programar/">
+        <img src="/assets/est-blocos.webp" alt="Página de programar do EST-LAB com blocos à esquerda e o Python gerado à direita" width="1400" height="800" loading="lazy">
         <span class="shot-cap"><b>Programar</b>Blocos e Python lado a lado, no navegador e sem instalar nada.</span>
       </a>
-      <a class="shot reveal" href="https://andreyviolante.github.io/est-robot/simulador/" target="_blank" rel="noopener" data-cursor="Abrir">
-        <span class="shot-img"><img src="assets/est-simulador.webp" alt="Simulador do EST-LAB com o robô seguindo uma linha quadrada" width="1400" height="800" loading="lazy"></span>
+      <a class="shot" href="https://andreyviolante.github.io/est-robot/simulador/">
+        <img src="/assets/est-simulador.webp" alt="Simulador do EST-LAB com o robô seguindo uma linha quadrada" width="1400" height="800" loading="lazy">
         <span class="shot-cap"><b>Simulador</b>Desafios e arena da OBR para testar o programa sem o robô.</span>
       </a>
     </div>
 
-    <div class="index">
-      <div class="sec-head" style="margin-bottom:0"><span class="label">Outros projetos</span><span class="label">03 — 06</span></div>
-      <a class="row" href="https://github.com/AndreyViolante/Finance-Ai" target="_blank" rel="noopener" data-cursor="Código">
-        <span class="row-num">03</span>
-        <span class="row-name">Finance-Ai</span>
-        <span class="row-desc">App Android que registra os gastos sozinho, lendo as notificações de compra do banco.<span>React Native · TypeScript · Java · MMKV</span></span>
-        <span class="row-arr">→</span>
-        <span class="row-fig"><svg class="dg" viewBox="0 0 400 236" role="img" aria-label="Notificação de compra do banco é capturada pelo app, guardada no celular e vira um painel com saldo e meta de economia">
+    <article class="case case-biblioteca" id="biblioteca">
+      <div class="case-media">
+        <img class="screen" src="/assets/biblioteca.webp" alt="Dashboard da Biblioteca com total de empréstimos, atrasados e gráficos por mês e por categoria, com dados fictícios" width="1400" height="800" loading="lazy">
+      </div>
+      <div class="case-body">
+        <p class="label">Web full-stack · Django</p>
+        <h3 class="case-title">Biblioteca</h3>
+        <p class="case-tag serif">Várias bibliotecas no mesmo sistema, cada uma vendo só os próprios dados.</p>
+        <p>Sistema de acervo, leitores e empréstimos com perfis de acesso, dashboard e API REST. Feito na disciplina Laboratório de Programação Full Stack.</p>
+        <h4>Decisões técnicas</h4>
+        <ul class="notes">
+          <li><b>Isolamento testado.</b> Quem tenta abrir um livro de outra organização recebe 404, e há teste para isso.</li>
+          <li><b>Migração sem perder dados.</b> A organização entrou em tabelas que já existiam em três etapas: campo opcional, preenchimento e campo obrigatório.</li>
+          <li><b>Uma regra, três entradas.</b> As regras de empréstimo ficam no modelo e valem nas telas, na API e no Admin.</li>
+          <li><b>35 testes</b>, incluindo os que impedem consultas N+1.</li>
+        </ul>
+        <dl class="meta">
+          <div><dt class="label">Stack</dt><dd>Django, Django REST Framework, PostgreSQL, JavaScript</dd></div>
+          <div><dt class="label">Perfis</dt><dd>Administrador e operador</dd></div>
+        </dl>
+        <a class="cta" href="https://github.com/AndreyViolante/biblioteca">Ver o código <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <div class="others">
+      <h3 class="sec-head label">Outros projetos</h3>
+      <div class="cards">
+        <article class="card" id="finance">
+          <svg class="dg" viewBox="0 0 400 236" role="img" aria-label="Notificação de compra do banco é capturada pelo app, guardada no celular e vira um painel com saldo e meta de economia">
             <rect class="bx" x="10" y="10" width="380" height="50" rx="10"/>
             <rect class="acs" x="22" y="22" width="26" height="26" rx="6"/>
             <text class="on t" x="35" y="40" text-anchor="middle">$</text>
@@ -585,21 +260,22 @@
             <rect class="bx" x="10" y="150" width="380" height="78" rx="10"/>
             <text class="m" x="24" y="172">Renda</text>
             <text class="t" x="24" y="189">R$ 3.000</text>
-            <text class="m" x="148" y="172">Gastos no cartão</text>
-            <text class="t" x="148" y="189">R$ 1.240</text>
-            <text class="m" x="272" y="172">Saldo livre</text>
-            <text class="t hl" x="272" y="189">R$ 860</text>
+            <text class="m" x="118" y="172">Fixas</text>
+            <text class="t" x="118" y="189">R$ 900</text>
+            <text class="m" x="204" y="172">Cartão</text>
+            <text class="t" x="204" y="189">R$ 1.240</text>
+            <text class="m" x="304" y="172">Saldo livre</text>
+            <text class="t hl" x="304" y="189">R$ 860</text>
             <rect class="fl" x="24" y="200" width="352" height="8" rx="4"/>
             <rect class="acs" x="24" y="200" width="229" height="8" rx="4"/>
             <text class="m" x="376" y="222" text-anchor="end">meta de economia · 65%</text>
-          </svg></span>
-      </a>
-      <a class="row" href="https://github.com/AndreyViolante/RegionWatcher" target="_blank" rel="noopener" data-cursor="Código">
-        <span class="row-num">04</span>
-        <span class="row-name">RegionWatcher</span>
-        <span class="row-desc">Vigia uma área da tela do Android e avisa quando ela muda, comparando hashes perceptuais.<span>Kotlin · Jetpack Compose · MediaProjection</span></span>
-        <span class="row-arr">→</span>
-        <span class="row-fig"><svg class="dg" viewBox="0 0 400 220" role="img" aria-label="Celular com uma área marcada; o app compara o hash da área antes e agora e dispara um alerta quando muda">
+          </svg>
+          <h4><a href="https://github.com/AndreyViolante/Finance-Ai">Finance-Ai</a></h4>
+          <p>App Android que registra os gastos sozinho, lendo as notificações de compra do banco. Os dados ficam só no celular.</p>
+          <p class="tech">React Native · TypeScript · Java</p>
+        </article>
+        <article class="card" id="regionwatcher">
+          <svg class="dg" viewBox="0 0 400 220" role="img" aria-label="Celular com uma área marcada; o app compara o hash da área antes e agora e dispara um alerta quando muda">
             <rect class="bx" x="20" y="8" width="112" height="204" rx="16"/>
             <rect class="fl" x="60" y="15" width="32" height="5" rx="2.5"/>
             <rect class="fl" x="32" y="30" width="88" height="8" rx="3"/>
@@ -632,14 +308,13 @@
             <circle class="acs" cx="187.5" cy="196" r="2"/>
             <text class="t" x="204" y="183">Mudou! Alerta disparado</text>
             <text class="m" x="204" y="199">vibração e notificação</text>
-          </svg></span>
-      </a>
-      <a class="row" href="https://github.com/AndreyViolante/Moodle-Assistente" target="_blank" rel="noopener" data-cursor="Código">
-        <span class="row-num">05</span>
-        <span class="row-name">Moodle-Assistente</span>
-        <span class="row-desc">Organiza as entregas da faculdade por urgência, avisa no Windows e abre um tutor com IA.<span>Python · API REST · CustomTkinter · Gemini</span></span>
-        <span class="row-arr">→</span>
-        <span class="row-fig"><svg class="dg" viewBox="0 0 400 236" role="img" aria-label="O app lê as atividades do Moodle, ordena por prazo com etiquetas coloridas, avisa no Windows e abre um tutor com IA">
+          </svg>
+          <h4><a href="https://github.com/AndreyViolante/RegionWatcher">RegionWatcher</a></h4>
+          <p>App Android que vigia uma área da tela e avisa quando ela muda, comparando hashes perceptuais.</p>
+          <p class="tech">Kotlin · Jetpack Compose</p>
+        </article>
+        <article class="card" id="moodle">
+          <svg class="dg" viewBox="0 0 400 236" role="img" aria-label="O app lê as atividades do Moodle, ordena por prazo com etiquetas coloridas, avisa no Windows e abre um tutor com IA">
             <rect class="bx" x="10" y="10" width="110" height="40" rx="8"/>
             <text class="t" x="65" y="28" text-anchor="middle">AVA (Moodle)</text>
             <text class="m" x="65" y="42" text-anchor="middle">API REST</text>
@@ -669,63 +344,51 @@
             <rect class="ac" x="216" y="174" width="174" height="52" rx="8"/>
             <text class="t" x="228" y="195">Tutor com IA</text>
             <text class="m" x="228" y="212">já leu o enunciado e o PDF</text>
-          </svg></span>
-      </a>
-      <a class="row" href="https://github.com/AndreyViolante/Estudos-Backend" target="_blank" rel="noopener" data-cursor="Código">
-        <span class="row-num">06</span>
-        <span class="row-name">Estudos-Backend</span>
-        <span class="row-desc">Exercícios de backend da faculdade: APIs em FastAPI com bancos, testes e mensageria.<span>FastAPI · PostgreSQL · MongoDB · RabbitMQ · Kafka</span></span>
-        <span class="row-arr">→</span>
-        <span class="row-fig"><svg class="dg" viewBox="0 0 400 236" role="img" aria-label="Uma requisição chega à API de pedidos em FastAPI, que salva o pedido no MongoDB e publica um evento no RabbitMQ e no Kafka; tudo roda em Docker">
-            <rect class="dash" x="3" y="3" width="394" height="230" rx="10" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4"/>
-            <text class="m mono" x="14" y="20">docker compose up</text>
-            <rect class="bx" x="14" y="98" width="74" height="50" rx="8"/>
-            <text class="t" x="51" y="119" text-anchor="middle">Cliente</text>
-            <text class="m mono" x="51" y="136" text-anchor="middle">POST</text>
-            <path class="ln" d="M88,123 H113"/>
-            <rect class="ac" x="116" y="93" width="88" height="60" rx="10"/>
-            <text class="t" x="160" y="119" text-anchor="middle">FastAPI</text>
-            <text class="m mono" x="160" y="136" text-anchor="middle">order-api</text>
-            <path class="ln" d="M204,110 L233,56"/>
-            <path class="ln" d="M204,123 H233"/>
-            <path class="ln" d="M204,136 L233,190"/>
-            <rect class="bx" x="236" y="32" width="150" height="46" rx="8"/>
-            <text class="t" x="311" y="52" text-anchor="middle">MongoDB</text>
-            <text class="m" x="311" y="68" text-anchor="middle">guarda o pedido</text>
-            <rect class="ac" x="236" y="100" width="150" height="46" rx="8"/>
-            <text class="t" x="311" y="120" text-anchor="middle">RabbitMQ</text>
-            <text class="m mono" x="311" y="136" text-anchor="middle">fila orders</text>
-            <rect class="ac" x="236" y="168" width="150" height="46" rx="8"/>
-            <text class="t" x="311" y="188" text-anchor="middle">Kafka</text>
-            <text class="m mono" x="311" y="204" text-anchor="middle">tópico orders</text>
-          </svg></span>
-      </a>
+          </svg>
+          <h4><a href="https://github.com/AndreyViolante/Moodle-Assistente">Moodle-Assistente</a></h4>
+          <p>Organiza as entregas da faculdade por urgência, avisa no Windows e abre um tutor com IA.</p>
+          <p class="tech">Python · API REST · Gemini</p>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="stack" class="sec wrap">
-    <div class="sec-head"><span class="label">(03) Stack</span><span class="label">Ferramentas do dia a dia</span></div>
+    <h2 class="sec-head label">Stack: o que usei e onde</h2>
     <div class="stack">
-      <div class="reveal"><h3>Front-end</h3><ul><li>HTML</li><li>CSS</li><li>React</li></ul></div>
-      <div class="reveal"><h3>Backend</h3><ul><li>Python</li><li>FastAPI</li><li>Django</li><li>pytest</li></ul></div>
-      <div class="reveal"><h3>Dados</h3><ul><li>PostgreSQL</li><li>MongoDB</li><li>RabbitMQ</li><li>Kafka</li></ul></div>
-      <div class="reveal"><h3>Mobile</h3><ul><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Kotlin</li></ul></div>
-      <div class="reveal"><h3>Ferramentas</h3><ul><li>Docker</li><li>Git</li><li>Linux</li><li>Arduino</li></ul></div>
+      <div><h3>Front-end</h3><ul>
+        <li>JavaScript <a href="#est">EST-LAB</a></li>
+        <li>TypeScript <a href="#kiara">Hi, Kiara!</a></li>
+        <li>React Native <a href="#kiara">Hi, Kiara!</a></li>
+        <li>HTML, CSS <a href="#biblioteca">Biblioteca</a></li>
+      </ul></div>
+      <div><h3>Back-end</h3><ul>
+        <li>Python <a href="#est">EST-LAB</a></li>
+        <li>Django, DRF <a href="#biblioteca">Biblioteca</a></li>
+        <li>Funções serverless <a href="#kiara">Hi, Kiara!</a></li>
+        <li>PostgreSQL <a href="#kiara">Hi, Kiara!</a></li>
+      </ul></div>
+      <div><h3>Android</h3><ul>
+        <li>Expo <a href="#kiara">Hi, Kiara!</a></li>
+        <li>Kotlin, Compose <a href="#regionwatcher">RegionWatcher</a></li>
+        <li>Java <a href="#finance">Finance-Ai</a></li>
+      </ul></div>
+      <div><h3>Qualidade</h3><ul>
+        <li>GitHub Actions <a href="#est">EST-LAB</a></li>
+        <li>Jest, Playwright <a href="#kiara">Hi, Kiara!</a></li>
+        <li>Testes do Django <a href="#biblioteca">Biblioteca</a></li>
+      </ul></div>
     </div>
+    <p class="studied">Pratiquei em exercícios da faculdade: FastAPI, MongoDB, RabbitMQ, Kafka, Docker e pytest. <a class="ul" href="https://github.com/AndreyViolante/Estudos-Backend">Ver os exercícios</a></p>
   </section>
 
   <section id="contato" class="sec wrap contact">
-    <div class="sec-head"><span class="label">(04) Contato</span><span class="label">Estágio · Full-stack júnior</span></div>
-    <h2 class="contact-title reveal">Vamos<br><em>conversar?</em></h2>
-    <div class="contact-row">
-      <p>Estou aberto a oportunidades de estágio e de full-stack júnior. Pode me chamar pelo LinkedIn ou pelo e-mail <a class="ul" href="mailto:andreyviolante@gmail.com" data-cursor-link>andreyviolante@gmail.com</a>.</p>
-      <a class="big-btn magnetic" href="https://linkedin.com/in/andrey-violante" target="_blank" rel="noopener" data-cursor="Oi!">Falar no<br>LinkedIn ↗</a>
-    </div>
-    <div class="links">
-      <a href="mailto:andreyviolante@gmail.com" data-cursor-link>E-mail</a>
-      <a href="assets/curriculo-andrey-violante.pdf" download data-cursor-link>Currículo (PDF)</a>
-      <a href="https://linkedin.com/in/andrey-violante" target="_blank" rel="noopener" data-cursor-link>LinkedIn</a>
-      <a href="https://github.com/AndreyViolante" target="_blank" rel="noopener" data-cursor-link>GitHub</a>
+    <h2 class="contact-title">Vamos<br><em>conversar?</em></h2>
+    <p class="contact-text">Busco estágio ou vaga de full-stack júnior. Pode me escrever em <a class="ul" href="mailto:andreyviolante@gmail.com">andreyviolante@gmail.com</a>.</p>
+    <div class="cta-row">
+      <a class="cta" href="https://www.linkedin.com/in/andrey-violante">Falar no LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="cta ghost" href="/assets/curriculo-andrey-violante.pdf">Currículo (PDF)</a>
+      <a class="cta ghost" href="https://github.com/AndreyViolante">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -733,183 +396,15 @@
 
 <footer class="label">
   <span>© 2026 Andrey Violante</span>
-  <span>Brasil — <span data-clock>--:--</span> BRT</span>
-  <a href="#topo" data-cursor-link>Voltar ao topo ↑</a>
+  <a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a>
 </footer>
 
-<div class="preview" id="preview" aria-hidden="true"></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="defs" aria-hidden="true">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" class="arrhead"/>
     </marker>
   </defs>
 </svg>
-
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script defer>
-(() => {
-  const root = document.documentElement;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const lerp = (a, b, t) => a + (b - a) * t;
-
-  /* relógio */
-  const fmt = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
-  const tick = () => document.querySelectorAll("[data-clock]").forEach(el => el.textContent = fmt.format(new Date()));
-  tick(); setInterval(tick, 15000);
-
-  /* loader */
-  let seen = false;
-  try { seen = sessionStorage.getItem("seen") === "1"; sessionStorage.setItem("seen", "1"); } catch (e) {}
-  const finish = () => root.classList.add("loaded");
-  if (reduce || seen) { finish(); }
-  else {
-    const el = document.getElementById("count"), t0 = performance.now(), dur = 1300;
-    const step = now => {
-      const p = Math.min(1, (now - t0) / dur);
-      el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * 100);
-      p < 1 ? requestAnimationFrame(step) : setTimeout(finish, 180);
-    };
-    requestAnimationFrame(step);
-  }
-
-  /* manifesto palavra por palavra */
-  const man = document.getElementById("manifesto");
-  const words = [];
-  const split = node => {
-    [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(part => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-          const s = document.createElement("span"); s.className = "w"; s.textContent = part; words.push(s); frag.appendChild(s);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1) split(n);
-    });
-  };
-  split(man);
-
-  /* revelações */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-  const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("live", e.isIntersecting)), { rootMargin: "10% 0px" });
-  document.querySelectorAll(".marquee, .scroll-cue, .phone-stage, .est").forEach(el => live.observe(el));
-  const kiara = document.getElementById("kiara");
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) kiara.classList.add("in"); }), { threshold: .3 }).observe(kiara);
-
-  /* página fica lilás no Hi, Kiara! */
-  new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) root.dataset.section = "kiara"; else if (root.dataset.section === "kiara") delete root.dataset.section;
-  }), { rootMargin: "-45% 0px -45% 0px" }).observe(kiara);
-
-  /* etapas do EST-LAB */
-  const est = document.querySelector(".est"), steps = document.querySelectorAll(".steps li");
-  if (est) est.dataset.step = "1";
-  const stepIO = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    steps.forEach(s => s.classList.toggle("on", s === e.target));
-    if (est) est.dataset.step = e.target.dataset.step;
-  }), { rootMargin: matchMedia("(max-width: 900px)").matches ? "-68% 0px -30% 0px" : "-45% 0px -45% 0px" });
-  steps.forEach(s => stepIO.observe(s));
-  if (steps[0]) steps[0].classList.add("on");
-
-  /* rolagem: parallax do hero, manifesto, nav */
-  const nav = document.getElementById("nav"), t1 = document.getElementById("t1"), t2 = document.getElementById("t2");
-  let lastY = 0, manTop = 0, manH = 1, lit = 0;
-  const measure = () => { const r = man.getBoundingClientRect(); manTop = r.top + scrollY; manH = r.height; };
-  const onScroll = y => {
-    const vh = innerHeight;
-    if (!reduce && y < vh * 1.2 && root.classList.contains("loaded")) {
-      t1.style.translate = `${-y * 0.12}px`;
-      t2.style.translate = `${y * 0.12}px`;
-    }
-    const p = Math.min(1, Math.max(0, (vh * 0.85 - (manTop - y)) / (manH + vh * 0.25)));
-    const now = Math.round(p * words.length);
-    for (let i = Math.min(lit, now); i < Math.max(lit, now); i++) words[i].classList.toggle("lit", i < now);
-    lit = now;
-    nav.classList.toggle("is-hidden", y > lastY && y > vh * 0.6);
-    lastY = y;
-  };
-  let lenis = null;
-  const start = () => {
-    if (window.Lenis && !reduce) {
-      lenis = window.lenis = new Lenis({ lerp: 0.16 });
-      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-      lenis.on("scroll", e => onScroll(e.scroll));
-    } else {
-      let ticking = false;
-      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(scrollY); ticking = false; }); } }, { passive: true });
-    }
-    measure(); onScroll(scrollY);
-    if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
-  };
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
-    const id = a.getAttribute("href"), target = id === "#topo" ? 0 : document.querySelector(id);
-    if (target === null) return;
-    e.preventDefault();
-    const behavior = reduce ? "auto" : "smooth";
-    if (lenis) lenis.scrollTo(target, { duration: 1.4 });
-    else if (target === 0) scrollTo({ top: 0, behavior });
-    else target.scrollIntoView({ behavior });
-  }));
-  if (document.readyState === "complete") start(); else addEventListener("load", start);
-
-  if (!fine || reduce) return;
-
-  /* cursor */
-  root.classList.add("has-cursor");
-  const cur = document.querySelector(".cursor"), dot = cur.querySelector(".cursor-dot"), ring = cur.querySelector(".cursor-ring"), label = cur.querySelector(".cursor-label");
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-  let last = 0, running = false;
-  const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
-  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; wake(); }, { passive: true });
-  document.querySelectorAll("[data-cursor]").forEach(el => {
-    el.addEventListener("mouseenter", () => { label.textContent = el.dataset.cursor; cur.classList.add("is-big"); });
-    el.addEventListener("mouseleave", () => cur.classList.remove("is-big"));
-  });
-  document.querySelectorAll("[data-cursor-link], .stack li").forEach(el => {
-    el.addEventListener("mouseenter", () => cur.classList.add("is-link"));
-    el.addEventListener("mouseleave", () => cur.classList.remove("is-link"));
-  });
-
-  /* botões magnéticos */
-  document.querySelectorAll(".magnetic").forEach(el => {
-    el.addEventListener("mousemove", e => {
-      const r = el.getBoundingClientRect();
-      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.3}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
-    });
-    el.addEventListener("mouseleave", () => { el.style.transition = "transform .6s cubic-bezier(.2,.7,.1,1)"; el.style.transform = ""; setTimeout(() => el.style.transition = "", 600); });
-  });
-
-  /* prévia que segue o mouse */
-  const prev = document.getElementById("preview");
-  let px = mx, py = my, showing = false;
-  document.querySelectorAll(".row").forEach(row => {
-    row.addEventListener("mouseenter", () => { prev.innerHTML = row.querySelector(".row-fig").innerHTML; prev.classList.add("on"); showing = true; wake(); });
-    row.addEventListener("mouseleave", () => { prev.classList.remove("on"); showing = false; });
-  });
-
-  const place = () => {
-    dot.style.transform = `translate(${mx}px, ${my}px)`;
-    ring.style.transform = `translate(${rx}px, ${ry}px)`;
-    if (showing) prev.style.translate = `${Math.min(px, innerWidth - 420)}px ${Math.max(16, py)}px`;
-  };
-  const loop = now => {
-    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
-    const k = 1 - Math.exp(-22 * dt), kp = 1 - Math.exp(-16 * dt);
-    rx = lerp(rx, mx, k); ry = lerp(ry, my, k);
-    if (showing) { px = lerp(px, mx + 32, kp); py = lerp(py, my - 120, kp); } else { px = mx + 32; py = my - 120; }
-    place();
-    const far = Math.abs(rx - mx) + Math.abs(ry - my) > 0.2 || (showing && Math.abs(px - mx - 32) + Math.abs(py - my + 120) > 0.2);
-    if (far) requestAnimationFrame(loop); else running = false;
-  };
-  place();
-})();
-</script>
 </body>
 </html>
