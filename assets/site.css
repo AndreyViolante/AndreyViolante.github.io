@@ -226,7 +226,7 @@ footer a:hover { color: var(--fg); }
   /* abertura: o nome sobe assim que a página aparece, sem esperar o script */
   .hero-title .line { animation: name .9s var(--ease) backwards; }
   .hero-title .l2 { animation-delay: .1s; }
-  .hero-foot { animation: rise .7s var(--ease) .3s backwards; }
+  .hero-foot { animation: slide .9s var(--ease) backwards; } /* sem opacidade: é o maior texto da primeira tela (LCP) */
   .pulse { position: relative; }
   .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); opacity: 0; animation: pulse 1.6s ease-out 1s 3; }
 
@@ -250,11 +250,12 @@ footer a:hover { color: var(--fg); }
 }
 @keyframes name { from { transform: translateY(45%); clip-path: inset(-20% -5% 100% -5%); } to { transform: none; clip-path: inset(-20% -5% -35% -5%); } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes slide { from { transform: translateY(28px); } }
 @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.94); } }
 @keyframes pulse { from { opacity: .6; } to { opacity: 0; transform: scale(3.5); } }
 @keyframes flow { to { stroke-dashoffset: -18; } }
 @keyframes ribbon { to { transform: translateX(-38%); } }
-@keyframes lift { to { transform: translateY(6svh); } }
+@keyframes lift { to { transform: translateY(3svh); } }
 @media print { .wait { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
