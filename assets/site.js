@@ -36,4 +36,25 @@
   };
   watchSteps();
   narrow.addEventListener("change", watchSteps);
+
+  /* blocos entram ao rolar; o que já está na tela não é escondido */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const enter = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.replace("wait", "enter");
+      enter.unobserve(e.target);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    const blocks = ".manifesto, .trail li, .work-title, .phone-stage img, .bubble, .case-title, .case-tag, .notes li, .meta div, .steps li, .screen, .shot, .card, .stack > div, .contact-title, .contact-text";
+    document.querySelectorAll(blocks).forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      /* atraso em cascata só entre vizinhos lado a lado ou na conversa */
+      if (el.matches(".bubble, .shot, .card, .stack > div, .meta div")) {
+        const index = [...el.parentElement.children].indexOf(el);
+        el.style.setProperty("--i", el.matches(".meta div") ? index % 2 : index);
+      }
+      el.classList.add("wait");
+      enter.observe(el);
+    });
+    document.addEventListener("animationend", e => { if (e.target.classList?.contains("enter")) e.target.classList.remove("enter"); });
+  }
 })();
