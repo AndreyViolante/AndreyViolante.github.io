@@ -71,7 +71,7 @@ em, .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic
 .hero-title em { font-size: 1.08em; letter-spacing: -.035em; }
 .hero-photo { height: .98em; width: auto; margin-left: -.04em; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 18%, #000 84%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 18%, #000 84%, transparent 100%); mask-composite: intersect; }
 .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 28px 48px; }
-.hero-foot p { max-width: 50ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; }
+.hero-foot p { max-width: 56ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; }
 .hero-foot .hero-place { margin-top: 10px; color: var(--muted); font-size: 16px; }
 @media (max-width: 600px) { .hero { justify-content: flex-start; gap: 40px; } .hero-title { font-size: 20vw; } .hero-photo { height: .8em; } }
 
