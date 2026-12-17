@@ -20,8 +20,8 @@ jobs:
       - name: Links externos
         uses: lycheeverse/lychee-action@v2
         with:
-          # O LinkedIn recusa acesso automático. Os arquivos do próprio site já são conferidos pelo build.py.
-          args: --no-progress --root-dir ${{ github.workspace }} --exclude linkedin.com --exclude "^https://andreyviolante\.github\.io/(en/|assets/.*)?$" index.html en/index.html 404.html
+          # O LinkedIn recusa acesso automático e o Zenodo (DOI) às vezes demora demais para responder. Os arquivos do próprio site já são conferidos pelo build.py.
+          args: --no-progress --root-dir ${{ github.workspace }} --exclude linkedin.com --exclude "^https://doi\.org/10\.5281/zenodo" --exclude "^https://andreyviolante\.github\.io/(en/|assets/.*)?$" index.html en/index.html 404.html
   lighthouse:
     runs-on: ubuntu-latest
     steps:
