@@ -206,11 +206,11 @@
     </article>
 
     <div class="lab">
-      <a class="shot" href="https://andreyviolante.github.io/est-robot/programar/">
+      <a class="shot" data-cursor="Abrir" href="https://andreyviolante.github.io/est-robot/programar/">
         <img src="/assets/est-blocos.webp" alt="Página de programar do EST-LAB com blocos à esquerda e o Python gerado à direita" width="1400" height="800" loading="lazy">
         <span class="shot-cap"><b>Programar</b>Blocos e Python lado a lado, no navegador e sem instalar nada.</span>
       </a>
-      <a class="shot" href="https://andreyviolante.github.io/est-robot/simulador/">
+      <a class="shot" data-cursor="Abrir" href="https://andreyviolante.github.io/est-robot/simulador/">
         <img src="/assets/est-simulador.webp" alt="Simulador do EST-LAB com o robô seguindo uma linha quadrada" width="1400" height="800" loading="lazy">
         <span class="shot-cap"><b>Simulador</b>Desafios e arena da OBR para testar o programa sem o robô.</span>
       </a>
@@ -243,7 +243,7 @@
     <div class="others">
       <h3 class="sec-head label">Outros projetos</h3>
       <div class="cards">
-        <article class="card" id="finance">
+        <article class="card" data-cursor="Código" id="finance">
           <svg class="dg" viewBox="0 0 400 236" role="img" aria-label="Notificação de compra do banco é capturada pelo app, guardada no celular e vira um painel com saldo e meta de economia">
             <rect class="bx" x="10" y="10" width="380" height="50" rx="10"/>
             <rect class="acs" x="22" y="22" width="26" height="26" rx="6"/>
@@ -276,8 +276,9 @@
           <h4><a href="https://github.com/AndreyViolante/Finance-Ai">Finance-Ai</a></h4>
           <p>App Android que registra os gastos sozinho, lendo as notificações de compra do banco. Os dados ficam só no celular.</p>
           <p class="tech">React Native · TypeScript · Java</p>
+          <span class="card-arr" aria-hidden="true">→</span>
         </article>
-        <article class="card" id="regionwatcher">
+        <article class="card" data-cursor="Código" id="regionwatcher">
           <svg class="dg" viewBox="0 0 400 220" role="img" aria-label="Celular com uma área marcada; o app compara o hash da área antes e agora e dispara um alerta quando muda">
             <rect class="bx" x="20" y="8" width="112" height="204" rx="16"/>
             <rect class="fl" x="60" y="15" width="32" height="5" rx="2.5"/>
@@ -315,8 +316,9 @@
           <h4><a href="https://github.com/AndreyViolante/RegionWatcher">RegionWatcher</a></h4>
           <p>App Android que vigia uma área da tela e avisa quando ela muda, comparando hashes perceptuais.</p>
           <p class="tech">Kotlin · Jetpack Compose</p>
+          <span class="card-arr" aria-hidden="true">→</span>
         </article>
-        <article class="card" id="moodle">
+        <article class="card" data-cursor="Código" id="moodle">
           <svg class="dg" viewBox="0 0 400 236" role="img" aria-label="O app lê as atividades do Moodle, ordena por prazo com etiquetas coloridas, avisa no Windows e abre um tutor com IA">
             <rect class="bx" x="10" y="10" width="110" height="40" rx="8"/>
             <text class="t" x="65" y="28" text-anchor="middle">AVA (Moodle)</text>
@@ -351,6 +353,7 @@
           <h4><a href="https://github.com/AndreyViolante/Moodle-Assistente">Moodle-Assistente</a></h4>
           <p>Organiza as entregas da faculdade por urgência, avisa no Windows e abre um tutor com IA.</p>
           <p class="tech">Python · API REST · Gemini</p>
+          <span class="card-arr" aria-hidden="true">→</span>
         </article>
       </div>
     </div>
@@ -387,15 +390,20 @@
 
   <section id="contato" class="sec wrap contact">
     <h2 class="contact-title">Vamos<br><em>conversar?</em></h2>
+    <div class="contact-row">
     <p class="contact-text">Busco estágio ou vaga de full-stack júnior. Pode me escrever em <a class="ul" href="mailto:andreyviolante@gmail.com">andreyviolante@gmail.com</a>.</p>
+      <a class="big-btn" href="https://www.linkedin.com/in/andrey-violante">Falar no<br>LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
     <div class="cta-row">
-      <a class="cta" href="https://www.linkedin.com/in/andrey-violante">Falar no LinkedIn <span aria-hidden="true">↗</span></a>
       <a class="cta ghost" href="/assets/curriculo-andrey-violante.pdf">Currículo (PDF)</a>
       <a class="cta ghost" href="https://github.com/AndreyViolante">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
 </main>
+
+<div class="ring" aria-hidden="true"><span></span></div>
+<div class="grain" aria-hidden="true"></div>
 
 <footer class="label">
   <span>© 2026 Andrey Violante</span>

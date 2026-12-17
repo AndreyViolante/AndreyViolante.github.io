@@ -160,11 +160,11 @@
     </article>
 
     <div class="lab">
-      <a class="shot" href="https://andreyviolante.github.io/est-robot/programar/">
+      <a class="shot" data-cursor="{{Abrir||Open}}" href="https://andreyviolante.github.io/est-robot/programar/">
         <img src="/assets/est-blocos.webp" alt="{{Página de programar do EST-LAB com blocos à esquerda e o Python gerado à direita||EST-LAB programming page with blocks on the left and the generated Python on the right}}" width="1400" height="800" loading="lazy">
         <span class="shot-cap"><b>{{Programar||Program}}</b>{{Blocos e Python lado a lado, no navegador e sem instalar nada.||Blocks and Python side by side, in the browser, with nothing to install.}}</span>
       </a>
-      <a class="shot" href="https://andreyviolante.github.io/est-robot/simulador/">
+      <a class="shot" data-cursor="{{Abrir||Open}}" href="https://andreyviolante.github.io/est-robot/simulador/">
         <img src="/assets/est-simulador.webp" alt="{{Simulador do EST-LAB com o robô seguindo uma linha quadrada||EST-LAB simulator with the robot following a square line}}" width="1400" height="800" loading="lazy">
         <span class="shot-cap"><b>{{Simulador||Simulator}}</b>{{Desafios e arena da OBR para testar o programa sem o robô.||Challenges and an OBR arena to test programs without the robot.}}</span>
       </a>
@@ -197,23 +197,26 @@
     <div class="others">
       <h3 class="sec-head label">{{Outros projetos||Other projects}}</h3>
       <div class="cards">
-        <article class="card" id="finance">
+        <article class="card" data-cursor="{{Código||Code}}" id="finance">
           {{> finance.svg}}
           <h4><a href="https://github.com/AndreyViolante/Finance-Ai">Finance-Ai</a></h4>
           <p>{{App Android que registra os gastos sozinho, lendo as notificações de compra do banco. Os dados ficam só no celular.||Android app that logs expenses on its own by reading the bank’s purchase notifications. Data stays on the phone.}}</p>
           <p class="tech">React Native · TypeScript · Java</p>
+          <span class="card-arr" aria-hidden="true">→</span>
         </article>
-        <article class="card" id="regionwatcher">
+        <article class="card" data-cursor="{{Código||Code}}" id="regionwatcher">
           {{> region.svg}}
           <h4><a href="https://github.com/AndreyViolante/RegionWatcher">RegionWatcher</a></h4>
           <p>{{App Android que vigia uma área da tela e avisa quando ela muda, comparando hashes perceptuais.||Android app that watches an area of the screen and alerts you when it changes, comparing perceptual hashes.}}</p>
           <p class="tech">Kotlin · Jetpack Compose</p>
+          <span class="card-arr" aria-hidden="true">→</span>
         </article>
-        <article class="card" id="moodle">
+        <article class="card" data-cursor="{{Código||Code}}" id="moodle">
           {{> moodle.svg}}
           <h4><a href="https://github.com/AndreyViolante/Moodle-Assistente">Moodle-Assistente</a></h4>
           <p>{{Organiza as entregas da faculdade por urgência, avisa no Windows e abre um tutor com IA.||Sorts college assignments by urgency, notifies you on Windows and opens an AI tutor.}}</p>
           <p class="tech">Python · API REST · Gemini</p>
+          <span class="card-arr" aria-hidden="true">→</span>
         </article>
       </div>
     </div>
@@ -250,15 +253,20 @@
 
   <section id="contato" class="sec wrap contact">
     <h2 class="contact-title">{{Vamos<br><em>conversar?</em>||Let’s<br><em>talk.</em>}}</h2>
+    <div class="contact-row">
     <p class="contact-text">{{Busco estágio ou vaga de full-stack júnior. Pode me escrever em||I am looking for a full-stack internship or junior role. Write to me at}} <a class="ul" href="mailto:andreyviolante@gmail.com">andreyviolante@gmail.com</a>.</p>
+      <a class="big-btn" href="https://www.linkedin.com/in/andrey-violante">{{Falar no<br>LinkedIn||Message me<br>on LinkedIn}} <span aria-hidden="true">↗</span></a>
+    </div>
     <div class="cta-row">
-      <a class="cta" href="https://www.linkedin.com/in/andrey-violante">{{Falar no LinkedIn||Message me on LinkedIn}} <span aria-hidden="true">↗</span></a>
       <a class="cta ghost" href="/assets/{{curriculo||resume}}-andrey-violante.pdf">{{Currículo (PDF)||Résumé (PDF)}}</a>
       <a class="cta ghost" href="https://github.com/AndreyViolante">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
 </main>
+
+<div class="ring" aria-hidden="true"><span></span></div>
+<div class="grain" aria-hidden="true"></div>
 
 <footer class="label">
   <span>© 2026 Andrey Violante</span>
